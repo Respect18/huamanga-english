@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Academy - Elite Language Excellence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #00CEC9;
+            --accent: #FD79A8;
+            --gold: #FDCB6E;
+            --dark: #2D3436;
+            --light: #F8F9FA;
+            --gradient-main: linear-gradient(135deg, #6C5CE7 0%, #00CEC9 100%);
+            --gradient-accent: linear-gradient(135deg, #FD79A8 0%, #FDCB6E 100%);
+            --gradient-premium: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow-premium: 0 20px 60px rgba(108, 92, 231, 0.2);
+            --shadow-hover: 0 30px 80px rgba(108, 92, 231, 0.35);
+            --border-radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Aurora Effect */
+        .aurora {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(0, 206, 201, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(253, 121, 168, 0.2) 0%, transparent 50%);
+            animation: auroraMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes auroraMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(5%, 5%) rotate(5deg); }
+            50% { transform: translate(-5%, 5%) rotate(-5deg); }
+            75% { transform: translate(5%, -5%) rotate(3deg); }
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Premium Glassmorphism */
+        .glass-premium {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+        }
+
+        /* Premium Cards */
+        .premium-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-main);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .premium-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .premium-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(108, 92, 231, 0.3);
+        }
+
+        /* Navigation */
+        .nav-premium {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(30px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #a0a0b0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-main);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 16px;
+        }
+
+        .nav-btn:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+        }
+
+        .nav-btn.active::before {
+            opacity: 1;
+        }
+
+        .nav-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Stats */
+        .stat-premium {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Buttons */
+        .btn-premium {
+            background: var(--gradient-main);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .btn-premium:hover::before {
+            animation: shine 1s ease;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.5);
+        }
+
+        /* Table */
+        .table-premium {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .table-premium th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #a0a0b0;
+            font-weight: 600;
+            padding: 16px;
+            text-align: left;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .table-premium td {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .table-premium tr:hover td {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(108, 92, 231, 0.3);
+            transform: scale(1.01);
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+        }
+
+        .table-premium td:first-child {
+            border-radius: 16px 0 0 16px;
+        }
+
+        .table-premium td:last-child {
+            border-radius: 0 16px 16px 0;
+        }
+
+        /* Badges */
+        .badge-premium {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Modal */
+        .modal-premium {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(30px);
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content-premium {
+            background: rgba(30, 30, 46, 0.95);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUpPremium 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideUpPremium {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Inputs */
+        .input-premium {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .input-premium:focus {
+            outline: none;
+            border-color: #6C5CE7;
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .input-premium::placeholder {
+            color: #a0a0b0;
+        }
+
+        /* Toast */
+        .toast-premium {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: var(--gradient-main);
+            color: white;
+            padding: 20px 28px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.5);
+            z-index: 200;
+            animation: slideUpPremium 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 500;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-main);
+            border-radius: 10px;
+        }
+
+        /* Progress Ring */
+        .progress-ring-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.6s ease;
+        }
+
+        .progress-ring .bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-ring .fg {
+            stroke: url(#gradient);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Floating Elements */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Pulse Effect */
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #6C5CE7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animated Counter */
+        .counter {
+            transition: all 0.5s ease;
+        }
+
+        /* Hover Effects */
+        .hover-glow:hover {
+            box-shadow: 0 0 40px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stat-premium {
+                font-size: 32px;
+            }
+            
+            .nav-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .premium-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+    <div class="aurora"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-premium">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-teal-500 flex items-center justify-center shadow-xl floating">
+                        <i class="fa-solid fa-gem text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-2xl font-bold gradient-text">
+                            Aether Academy
+                        </h1>
+                        <p class="text-xs text-gray-400 font-medium tracking-wide">Elite Language Excellence Platform</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-2 overflow-x-auto hide-scrollbar">
+                    <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn active">
+                        <span><i class="fa-solid fa-crown mr-2"></i>Overview</span>
+                    </button>
+                    <button onclick="switchTab('students')" id="btn-students" class="nav-btn">
+                        <span><i class="fa-solid fa-user-graduate mr-2"></i>Scholars</span>
+                    </button>
+                    <button onclick="switchTab('curriculum')" id="btn-curriculum" class="nav-btn">
+                        <span><i class="fa-solid fa-scroll mr-2"></i>Curriculum</span>
+                    </button>
+                    <button onclick="switchTab('pedagogy')" id="btn-pedagogy" class="nav-btn">
+                        <span><i class="fa-solid fa-lightbulb mr-2"></i>Pedagogy</span>
+                    </button>
+                    <button onclick="switchTab('analytics')" id="btn-analytics" class="nav-btn">
+                        <span><i class="fa-solid fa-chart-line mr-2"></i>Analytics</span>
+                    </button>
+                    <button onclick="switchTab('library')" id="btn-library" class="nav-btn">
+                        <span><i class="fa-solid fa-book mr-2"></i>Library</span>
+                    </button>
+                    <button onclick="switchTab('whatsapp')" id="btn-whatsapp" class="nav-btn">
+                        <span><i class="fa-brands fa-whatsapp mr-2"></i>Connect</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-6 py-8 relative z-10">
+
+        <!-- DASHBOARD -->
+        <section id="tab-dashboard" class="tab-content active space-y-8">
+            <!-- Hero Banner -->
+            <div class="premium-card gradient-bg text-white">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display text-4xl font-bold mb-4">Welcome to Excellence</h2>
+                        <p class="text-lg text-white/80">Your premium teaching command center</p>
+                        <div class="flex gap-4 mt-6">
+                            <span class="badge-premium bg-white/20">🎯 95% Success Rate</span>
+                            <span class="badge-premium bg-white/20">🏆 Top Rated</span>
+                            <span class="badge-premium bg-white/20">⭐ 4.9/5</span>
+                        </div>
+                    </div>
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="premium-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-medium text-gray-400">Active Scholars</span>
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-purple-400"></i>
+                        </div>
+                    </div>
+                    <div id="stat-scholars" class="stat-premium">0</div>
+                    <p class="text-xs text-gray-500 mt-2">+3 this semester</p>
+                </div>
+
+                <div class="premium-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-medium text-gray-400">Revenue</span>
+                        <div class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-coins text-teal-400"></i>
+                        </div>
+                    </div>
+                    <div id="stat-revenue" class="stat-premium">S/. 0</div>
+                    <p class="text-xs text-gray-500 mt-2">+18.2% growth</p>
+                </div>
+
+                <div class="premium-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-medium text-gray-400">Avg. Performance</span>
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line text-pink-400"></i>
+                        </div>
+                    </div>
+                    <div class="stat-premium">94%</div>
+                    <div class="w-full h-2 bg-white/10 rounded-full mt-3">
+                        <div class="h-full bg-gradient-to-r from-purple-600 to-teal-500 rounded-full" style="width: 94%"></div>
+                    </div>
+                </div>
+
+                <div class="premium-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-medium text-gray-400">Teaching Hours</span>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-clock text-amber-400"></i>
+                        </div>
+                    </div>
+                    <div class="stat-premium">32</div>
+                    <p class="text-xs text-gray-500 mt-2">This week</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="premium-card">
+                    <h3 class="font-bold text-lg mb-4">Performance Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                <div class="premium-card">
+                    <h3 class="font-bold text-lg mb-4">Revenue Analytics</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <button onclick="switchTab('students'); openStudentModal()" class="btn-premium">
+                    <i class="fa-solid fa-user-plus mr-2"></i>Enroll Scholar
+                </button>
+                <button onclick="switchTab('curriculum')" class="btn-premium" style="background: linear-gradient(135deg, #FD79A8 0%, #FDCB6E 100%);">
+                    <i class="fa-solid fa-book-open mr-2"></i>Curriculum
+                </button>
+                <button onclick="switchTab('analytics')" class="btn-premium" style="background: linear-gradient(135deg, #00CEC9 0%, #6C5CE7 100%);">
+                    <i class="fa-solid fa-chart-line mr-2"></i>Analytics
+                </button>
+            </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="tab-students" class="tab-content">
+            <div class="premium-card">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h2 class="font-display text-3xl font-bold mb-2">Scholar Management</h2>
+                        <p class="text-gray-400">Track enrollment and academic excellence</p>
+                    </div>
+                    <button onclick="openStudentModal()" class="btn-premium">
+                        <i class="fa-solid fa-plus mr-2"></i>New Scholar
+                    </button>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="table-premium">
+                        <thead>
+                            <tr>
+                                <th>Scholar</th>
+                                <th>Level</th>
+                                <th>Performance</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURRICULUM -->
+        <section id="tab-curriculum" class="tab-content space-y-8">
+            <div class="premium-card">
+                <h2 class="font-display text-3xl font-bold mb-6">Academic Curriculum</h2>
+                <p class="text-gray-400 mb-8">Structured learning pathways aligned with international standards</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Level 1 -->
+                    <div class="bg-gradient-to-br from-purple-500/20 to-indigo-500/20 rounded-2xl p-6 hover:shadow-2xl transition-all cursor-pointer">
+                        <span class="badge-premium bg-purple-500/30 text-purple-300 mb-4">A1-A2</span>
+                        <h3 class="font-bold text-xl mb-3">Foundation</h3>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Core grammar mastery</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Essential vocabulary</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Basic communication</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Listening skills</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Reading comprehension</li>
+                        </ul>
+                    </div>
+
+                    <!-- Level 2 -->
+                    <div class="bg-gradient-to-br from-teal-500/20 to-cyan-500/20 rounded-2xl p-6 hover:shadow-2xl transition-all cursor-pointer">
+                        <span class="badge-premium bg-teal-500/30 text-teal-300 mb-4">B1-B2</span>
+                        <h3 class="font-bold text-xl mb-3">Intermediate</h3>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Complex structures</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Academic vocabulary</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Critical thinking</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Essay writing</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Debate skills</li>
+                        </ul>
+                    </div>
+
+                    <!-- Level 3 -->
+                    <div class="bg-gradient-to-br from-pink-500/20 to-rose-500/20 rounded-2xl p-6 hover:shadow-2xl transition-all cursor-pointer">
+                        <span class="badge-premium bg-pink-500/30 text-pink-300 mb-4">C1-C2</span>
+                        <h3 class="font-bold text-xl mb-3">Advanced</h3>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Academic writing</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Research skills</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Professional mastery</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Public speaking</li>
+                            <li><i class="fa-solid fa-star text-yellow-500 mr-2"></i>Cultural fluency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEDAGOGY -->
+        <section id="tab-pedagogy" class="tab-content space-y-8">
+            <div class="premium-card">
+                <h2 class="font-display text-3xl font-bold mb-6">Teaching Methodology</h2>
+                <p class="text-gray-400 mb-8">Evidence-based pedagogical frameworks</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 hover:shadow-2xl transition-all">
+                        <i class="fa-solid fa-brain text-3xl text-purple-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Cognitive Learning</h3>
+                        <p class="text-sm text-gray-300">Deep understanding through meaningful connections and metacognitive strategies</p>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-green-400"></i>
+                                <span class="text-sm">Schema building</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-green-400"></i>
+                                <span class="text-sm">Memory techniques</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-teal-500/20 to-cyan-500/20 hover:shadow-2xl transition-all">
+                        <i class="fa-solid fa-comments text-3xl text-teal-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Communicative Approach</h3>
+                        <p class="text-sm text-gray-300">Real-world language application through authentic communication</p>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-green-400"></i>
+                                <span class="text-sm">Task-based learning</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-green-400"></i>
+                                <span class="text-sm">Role-play scenarios</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 hover:shadow-2xl transition-all">
+                        <i class="fa-solid fa-gamepad text-3xl text-amber-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Gamified Learning</h3>
+                        <p class="text-sm text-gray-300">Engagement through interactive experiences and game mechanics</p>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-green-400"></i>
+                                <span class="text-sm">Achievement system</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-green-400"></i>
+                                <span class="text-sm">Progress tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="tab-analytics" class="tab-content space-y-8">
+            <div class="premium-card">
+                <h2 class="font-display text-3xl font-bold mb-6">Performance Analytics</h2>
+                <p class="text-gray-400 mb-8">Comprehensive insights into academic progress</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-6">
+                        <div class="text-5xl font-bold text-purple-400 mb-2">92%</div>
+                        <p class="text-sm text-gray-400">Overall Satisfaction</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="text-5xl font-bold text-teal-400 mb-2">87%</div>
+                        <p class="text-sm text-gray-400">Retention Rate</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="text-5xl font-bold text-pink-400 mb-2">95%</div>
+                        <p class="text-sm text-gray-400">Goal Achievement</p>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section id="tab-library" class="tab-content space-y-8">
+            <div class="premium-card">
+                <h2 class="font-display text-3xl font-bold mb-6">Resource Library</h2>
+                <p class="text-gray-400 mb-8">Comprehensive teaching materials and resources</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 hover:shadow-2xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-book text-3xl text-purple-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Lesson Plans</h3>
+                        <p class="text-sm text-gray-300">Ready-to-use lesson plans for all levels</p>
+                        <span class="badge-premium bg-purple-500/30 text-purple-300 mt-4">50+ Plans</span>
+                    </div>
+                    
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-teal-500/20 to-cyan-500/20 hover:shadow-2xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-file-alt text-3xl text-teal-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Worksheets</h3>
+                        <p class="text-sm text-gray-300">Practice materials and exercises</p>
+                        <span class="badge-premium bg-teal-500/30 text-teal-300 mt-4">100+ Sheets</span>
+                    </div>
+                    
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 hover:shadow-2xl transition-all cursor-pointer">
+                        <i class="fa-solid fa-headphones text-3xl text-pink-400 mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Audio Resources</h3>
+                        <p class="text-sm text-gray-300">Listening materials and podcasts</p>
+                        <span class="badge-premium bg-pink-500/30 text-pink-300 mt-4">30+ Audios</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHATSAPP -->
+        <section id="tab-whatsapp" class="tab-content space-y-8">
+            <div class="premium-card">
+                <h2 class="font-display text-3xl font-bold mb-6">Communication Hub</h2>
+                <p class="text-gray-400 mb-8">Professional communication templates</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <select id="template-select" onchange="updateTemplate()" class="input-premium">
+                            <option value="1">Class Reminder</option>
+                            <option value="2">Progress Update</option>
+                            <option value="3">Payment Notice</option>
+                            <option value="4">Parent Communication</option>
+                            <option value="5">Homework Assignment</option>
+                            <option value="6">Achievement Congratulations</option>
+                        </select>
+                        
+                        <input type="text" id="w-name" placeholder="Scholar name" oninput="updateTemplate()" class="input-premium">
+                        <input type="text" id="w-phone" placeholder="Phone number" class="input-premium">
+                    </div>
+                    
+                    <div>
+                        <div class="bg-white/5 rounded-2xl p-6 min-h-[300px]">
+                            <p id="message-preview" class="text-gray-300 leading-relaxed"></p>
+                        </div>
+                        
+                        <div class="flex gap-3 mt-4">
+                            <button onclick="copyMessage()" class="flex-1 bg-white/10 hover:bg-white/20 rounded-2xl py-4 font-semibold transition-all">
+                                <i class="fa-solid fa-copy mr-2"></i>Copy
+                            </button>
+                            <button onclick="sendWhatsApp()" class="flex-1 bg-gradient-to-r from-purple-600 to-teal-500 text-white rounded-2xl py-4 font-semibold hover:shadow-xl transition-all">
+                                <i class="fa-brands fa-whatsapp mr-2"></i>Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STUDENT MODAL -->
+    <div id="student-modal" class="modal-premium hidden">
+        <div class="modal-content-premium">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modal-title" class="font-display text-3xl font-bold">Enroll Scholar</h3>
+                <button onclick="closeStudentModal()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form id="student-form" onsubmit="saveStudent(event)" class="space-y-5">
+                <input type="hidden" id="student-id">
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Full Name</label>
+                    <input type="text" id="input-name" required class="input-premium" placeholder="Scholar's full name">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Level</label>
+                        <select id="input-level" class="input-premium">
+                            <option value="A1 - Beginner">A1 - Beginner</option>
+                            <option value="A2 - Elementary">A2 - Elementary</option>
+                            <option value="B1 - Intermediate">B1 - Intermediate</option>
+                            <option value="B2 - Upper-Intermediate">B2 - Upper-Intermediate</option>
+                            <option value="C1 - Advanced">C1 - Advanced</option>
+                            <option value="C2 - Proficiency">C2 - Proficiency</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Monthly Fee</label>
+                        <input type="number" id="input-fee" required class="input-premium" placeholder="S/. 200">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Phone Number</label>
+                    <input type="text" id="input-phone" class="input-premium" placeholder="987654321">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input type="email" id="input-email" class="input-premium" placeholder="scholar@email.com">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Payment Status</label>
+                    <select id="input-payment" class="input-premium">
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Notes</label>
+                    <textarea id="input-notes" rows="3" class="input-premium" placeholder="Additional notes..."></textarea>
+                </div>
+                
+                <div class="flex justify-end gap-3 pt-4">
+                    <button type="button" onclick="closeStudentModal()" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 font-semibold transition-all">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-premium">
+                        Save Scholar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Generate Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = Math.random() * 3 + 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // State Management
+        let scholars = JSON.parse(localStorage.getItem('aether_scholars')) || [
+            {
+                id: '1',
+                name: 'Isabella Torres',
+                level: 'B2 - Upper-Intermediate',
+                fee: 300,
+                phone: '987654321',
+                email: 'isabella@email.com',
+                payment: 'Paid',
+                performance: 92,
+                notes: 'Excellent progress'
+            },
+            {
+                id: '2',
+                name: 'Sebastián Quispe',
+                level: 'A2 - Elementary',
+                fee: 220,
+                phone: '912345678',
+                email: 'sebastian@email.com',
+                payment: 'Pending',
+                performance: 78,
+                notes: 'Needs speaking practice'
+            },
+            {
+                id: '3',
+                name: 'Valentina García',
+                level: 'C1 - Advanced',
+                fee: 350,
+                phone: '945678123',
+                email: 'valentina@email.com',
+                payment: 'Paid',
+                performance: 95,
+                notes: 'Preparing for TOEFL'
+            }
+        ];
+
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.getElementById(`btn-${tabId}`).classList.add('active');
+            
+            if (tabId === 'students') renderScholars();
+            if (tabId === 'dashboard') {
+                updateDashboard();
+                createCharts();
+            }
+            if (tabId === 'analytics') createAnalyticsChart();
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            document.getElementById('stat-scholars').textContent = scholars.length;
+            const revenue = scholars.filter(s => s.payment === 'Paid').reduce((acc, s) => acc + Number(s.fee), 0);
+            document.getElementById('stat-revenue').textContent = `S/. ${revenue}`;
+        }
+
+        // Create Charts
+        function createCharts() {
+            // Performance Chart
+            const perfCtx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(perfCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [{
+                        label: 'Average Performance',
+                        data: [75, 78, 82, 85, 88, 94],
+                        borderColor: '#6C5CE7',
+                        backgroundColor: 'rgba(108, 92, 231, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+
+            // Revenue Chart
+            const revCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [1200, 1500, 1800, 2100, 2400, 2800],
+                        backgroundColor: [
+                            'rgba(108, 92, 231, 0.8)',
+                            'rgba(0, 206, 201, 0.8)',
+                            'rgba(253, 121, 168, 0.8)',
+                            'rgba(253, 203, 110, 0.8)',
+                            'rgba(108, 92, 231, 0.8)',
+                            'rgba(0, 206, 201, 0.8)'
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Analytics Chart
+        function createAnalyticsChart() {
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Excellent', 'Good', 'Average', 'Needs Improvement'],
+                    datasets: [{
+                        data: [45, 30, 15, 10],
+                        backgroundColor: [
+                            'rgba(108, 92, 231, 0.8)',
+                            'rgba(0, 206, 201, 0.8)',
+                            'rgba(253, 203, 110, 0.8)',
+                            'rgba(253, 121, 168, 0.8)'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Scholars Table
+        function renderScholars() {
+            const tbody = document.getElementById('students-body');
+            tbody.innerHTML = '';
+            
+            scholars.forEach(scholar => {
+                const tr = document.createElement('tr');
+                
+                const statusColors = {
+                    'Paid': 'bg-green-500/20 text-green-400',
+                    'Pending': 'bg-amber-500/20 text-amber-400',
+                    'Overdue': 'bg-red-500/20 text-red-400'
+                };
+                
+                tr.innerHTML = `
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-teal-500 flex items-center justify-center text-white font-bold">
+                                ${scholar.name.charAt(0)}
+                            </div>
+                            <div>
+                                <p class="font-semibold">${scholar.name}</p>
+                                <p class="text-xs text-gray-500">${scholar.email || 'No email'}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge-premium bg-purple-500/20 text-purple-400">${scholar.level}</span>
+                    </td>
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <div class="w-20 h-2 bg-white/10 rounded-full">
+                                <div class="h-full bg-gradient-to-r from-purple-600 to-teal-500 rounded-full" style="width: ${scholar.performance}%"></div>
+                            </div>
+                            <span class="text-sm font-semibold">${scholar.performance}%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <p class="text-sm">${scholar.phone || 'N/A'}</p>
+                    </td>
+                    <td>
+                        <span class="badge-premium ${statusColors[scholar.payment]}">${scholar.payment}</span>
+                    </td>
+                    <td>
+                        <div class="flex gap-2">
+                            <button onclick="editScholar('${scholar.id}')" class="w-10 h-10 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-pen text-purple-400"></i>
+                            </button>
+                            <button onclick="deleteScholar('${scholar.id}')" class="w-10 h-10 rounded-xl bg-red-500/20 hover:bg-red-500/30 flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-trash text-red-400"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            updateDashboard();
+        }
+
+        // Modal Functions
+        function openStudentModal() {
+            document.getElementById('student-modal').classList.remove('hidden');
+            document.getElementById('modal-title').textContent = 'Enroll Scholar';
+            document.getElementById('student-form').reset();
+            document.getElementById('student-id').value = '';
+        }
+
+        function closeStudentModal() {
+            document.getElementById('student-modal').classList.add('hidden');
+        }
+
+        function saveStudent(event) {
+            event.preventDefault();
+            const id = document.getElementById('student-id').value;
+            const scholarData = {
+                id: id || Date.now().toString(),
+                name: document.getElementById('input-name').value,
+                level: document.getElementById('input-level').value,
+                fee: document.getElementById('input-fee').value,
+                phone: document.getElementById('input-phone').value,
+                email: document.getElementById('input-email').value,
+                payment: document.getElementById('input-payment').value,
+                performance: Math.floor(Math.random() * 30) + 70,
+                notes: document.getElementById('input-notes').value
+            };
+            
+            if (id) {
+                scholars = scholars.map(s => s.id === id ? scholarData : s);
+                showToast('Scholar updated successfully');
+            } else {
+                scholars.push(scholarData);
+                showToast('Scholar enrolled successfully');
+            }
+            
+            localStorage.setItem('aether_scholars', JSON.stringify(scholars));
+            closeStudentModal();
+            renderScholars();
+        }
+
+        function editScholar(id) {
+            const scholar = scholars.find(s => s.id === id);
+            if (!scholar) return;
+            
+            document.getElementById('modal-title').textContent = 'Edit Scholar';
+            document.getElementById('student-id').value = scholar.id;
+            document.getElementById('input-name').value = scholar.name;
+            document.getElementById('input-level').value = scholar.level;
+            document.getElementById('input-fee').value = scholar.fee;
+            document.getElementById('input-phone').value = scholar.phone;
+            document.getElementById('input-email').value = scholar.email;
+            document.getElementById('input-payment').value = scholar.payment;
+            document.getElementById('input-notes').value = scholar.notes || '';
+            
+            document.getElementById('student-modal').classList.remove('hidden');
+        }
+
+        function deleteScholar(id) {
+            if (confirm('Remove this scholar?')) {
+                scholars = scholars.filter(s => s.id !== id);
+                localStorage.setItem('aether_scholars', JSON.stringify(scholars));
+                renderScholars();
+                showToast('Scholar removed');
+            }
+        }
+
+        // WhatsApp Functions
+        function updateTemplate() {
+            const templateId = document.getElementById('template-select').value;
+            const name = document.getElementById('w-name').value || '[Scholar Name]';
+            let message = '';
+            
+            const templates = {
+                '1': `Dear ${name},\n\nThis is a reminder for your English class scheduled today. Please arrive on time and bring your materials.\n\nBest regards,\nAether Academy`,
+                '2': `Dear ${name},\n\nWe're pleased to share your excellent progress! You've shown remarkable improvement this week.\n\nKeep up the great work!\n\nBest regards,\nAether Academy`,
+                '3': `Dear ${name},\n\nKindly remember that the monthly tuition is due. Please make the payment at your earliest convenience.\n\nThank you,\nAether Academy`,
+                '4': `Dear Parent,\n\nWe're delighted to share ${name}'s outstanding progress in our program. Their dedication and improvement are truly commendable.\n\nBest regards,\nAether Academy`,
+                '5': `Dear ${name},\n\nYour homework assignment for this week is ready. Please complete all exercises and submit by the next class.\n\nFocus areas: Grammar, vocabulary, and reading comprehension.\n\nBest regards,\nAether Academy`,
+                '6': `Dear ${name},\n\nCongratulations on your outstanding achievement! Your hard work and dedication have paid off.\n\nWe're proud of your progress!\n\nBest regards,\nAether Academy`
+            };
+            
+            document.getElementById('message-preview').textContent = templates[templateId];
+        }
+
+        function copyMessage() {
+            const message = document.getElementById('message-preview').textContent;
+            navigator.clipboard.writeText(message);
+            showToast('Message copied to clipboard');
+        }
+
+        function sendWhatsApp() {
+            let phone = document.getElementById('w-phone').value.replace(/\D/g, '');
+            const message = encodeURIComponent(document.getElementById('message-preview').textContent);
+            
+            if (!phone) {
+                alert('Please enter a phone number');
+                return;
+            }
+            
+            if (phone.length === 9) phone = '51' + phone;
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+            showToast('Opening WhatsApp...');
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-premium';
+            toast.innerHTML = `
+                <i class="fa-solid fa-check-circle text-2xl"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Initialize
+        window.onload = function() {
+            createStars();
+            updateDashboard();
+            renderScholars();
+            updateTemplate();
+            createCharts();
+        };
+    </script>
+
+</body>
+</html>
