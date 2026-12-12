@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TIKKAY Seda</title>
+<title>TIKKAY Beauty Studio · Salón de belleza en Ayacucho</title>
 <meta name="claude:search" content="TIKKAY Seda: experiencia web inmersiva con sonido para un salón de cabello y maquillaje en Ayacucho. Miles de hebras de cabello en WebGL con brillo de seda que sigue al cursor o a la inclinación del celular, música ambiental generativa que cambia con cada capítulo, un arpa de hebras que se toca con el dedo, galería de resultados reales y reserva en cuatro pasos por WhatsApp.">
-<meta name="description" content="TIKKAY · atelier de cabello y maquillaje en Ayacucho. Alisado, mechas, balayage y maquillaje. Reserva en cuatro pasos por WhatsApp: 934 027 591.">
+<meta name="description" content="TIKKAY Beauty Studio · salón de cabello, maquillaje, uñas y pestañas en Ayacucho. Mira servicios y precios y reserva tu cita por WhatsApp: 934 027 591.">
 <meta name="theme-color" content="#070605">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070605'/%3E%3Cpath d='M9 6c3 6-3 12 0 20M14 6c3 6-3 12 0 20M19 6c3 6-3 12 0 20M24 6c3 6-3 12 0 20' stroke='%23E9CFA3' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -71,6 +71,7 @@ p{margin:0}a{color:inherit}img{display:block;max-width:100%}button{font:inherit;
 .cur.t b{opacity:1}
 @media(pointer:fine){.cur{display:block}}
 nav.top{position:fixed;z-index:50;top:0;left:0;right:0}
+nav.top::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,6,5,.92),rgba(7,6,5,.6) 60%,rgba(7,6,5,0))}
 nav.top .in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:80px}
 .logo{font:400 24px/1 Italiana,serif;letter-spacing:.32em;text-decoration:none}
 nav.top .r{display:flex;gap:28px;align-items:center;font-size:14px}
@@ -84,8 +85,11 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 .bt{display:grid;line-height:1.25;font-size:13px;color:#cfc5bb;min-width:0}.bt b{font-weight:500;color:var(--per);font-size:14px}.bt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bp{flex:none;font:400 22px Italiana,serif;color:var(--cha);white-space:nowrap}
 .bandeja .btn{min-height:46px;padding:0 22px;flex:none}
+.bur{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,8px);width:max-content;max-width:min(320px,80vw);padding:12px 16px;border-radius:14px;background:var(--per);color:#140f0c;font-size:14px;line-height:1.35;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--e)}
+.bur::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--per)}
+.bur.ver{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.bur{left:0;transform:translateY(8px)}.bur.ver{transform:none}.bur::after{left:40px}}
 .chispa{position:fixed;z-index:80;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cha);box-shadow:0 0 24px 8px rgba(233,207,163,.6);pointer-events:none}
-.agr.en{box-shadow:inset 0 0 0 1px var(--cha);color:var(--cha)}
 @media(max-width:640px){.bandeja{left:12px;right:76px;transform:none;max-width:none;gap:10px}.bp{display:none}.bandeja .btn{padding:0 16px;font-size:14px}#bIr{font-size:0}#bIr::before{content:"Reservar";font-size:14px}}
 .hilo{position:fixed;z-index:40;right:max(22px,calc((100vw - 1280px)/2 - 30px));top:50%;transform:translateY(-50%);height:38vh;width:1px;background:var(--lin)}
 .hilo i{position:absolute;inset:0;background:var(--cha);transform-origin:0 0;transform:scaleY(0)}
@@ -95,24 +99,27 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 <div class="umb" id="umb">
   <div class="c">
     <svg class="loto" viewBox="0 0 560.51 259.90" aria-hidden="true"><path d="M238.4 81Q241.1 70 245 59.2Q256.6 26.9 276.7 1.7Q277.1 1.3 277.5 1Q278.9 -0.2 280.8 0Q282.6 0.2 283.8 1.7Q303.9 26.9 315.5 59.2Q319.4 70 322.1 81Q322.3 81.2 322.5 81.5Q329.5 90.6 334.7 100.1Q350.7 84.1 369.8 71.2Q399 51.3 429.8 42.1Q430.5 41.9 431.3 41.9Q433.2 42 434.4 43.4Q435.7 44.8 435.6 46.6Q434.1 78.8 421.9 111.9Q420.9 114.7 419.8 117.5Q430 114.1 440.4 111.3Q476.8 101.8 509.9 102.5Q511 102.5 511.9 103.1Q513.6 104 514.1 105.7Q514.6 107.5 513.7 109.2Q497.8 138.2 471.3 164.9Q467 169.2 462.6 173.4Q474.3 173.3 486.1 174Q525.3 176.3 557.4 186.6Q558.7 187 559.6 188.1Q560.7 189.6 560.5 191.4Q560.2 193.3 558.8 194.4Q532.1 215.1 496.1 230.6Q460.2 246.1 421.8 253.7Q381.8 261.5 345.9 259.5Q308.5 257.3 280.3 244.5Q252 257.3 214.6 259.5Q178.7 261.5 138.7 253.7Q100.3 246.1 64.5 230.6Q28.4 215.1 1.8 194.4Q0.7 193.6 0.2 192.3Q-0.3 190.5 0.5 188.8Q1.4 187.2 3.1 186.6Q35.3 176.3 74.4 174Q86.2 173.3 98 173.4Q93.5 169.2 89.2 164.9Q62.7 138.2 46.8 109.2Q46.3 108.2 46.3 107.1Q46.2 105.2 47.5 103.9Q48.8 102.5 50.7 102.5Q83.8 101.8 120.1 111.3Q130.6 114.1 140.7 117.5Q139.6 114.7 138.6 111.9Q126.4 78.8 124.9 46.6Q124.9 45.9 125.1 45.2Q125.6 43.4 127.3 42.5Q128.9 41.6 130.7 42.1Q161.6 51.3 190.7 71.2Q209.8 84.1 225.8 100.1Q231 90.6 238 81.5Q238.2 81.2 238.4 81ZM302.6 195Q308.3 174.5 302.1 153.7Q296 133.5 279.8 116.5Q264.5 100.4 243 89.9Q228.8 109.3 222.9 130.6Q216.6 153.3 220.7 174Q225 195.2 239.6 210.7Q254.7 226.6 279 234.4Q296.8 216 302.6 195ZM415 128.8Q404.4 152.1 389.3 172.6Q368 201.5 341.2 219.7Q325.6 230.3 309.2 236.6Q326.3 235.7 344.7 230.9Q376.7 222.5 408.6 203.1Q439.5 184.3 464.9 158.6Q487.4 135.8 502 111.5Q473.6 111.9 442.7 120Q428.6 123.7 415 128.8ZM251.3 236.6Q234.9 230.3 219.3 219.7Q192.6 201.5 171.2 172.6Q156.1 152.1 145.5 128.8Q131.9 123.7 117.8 120Q86.9 111.9 58.5 111.5Q73.1 135.8 95.6 158.6Q121.1 184.3 151.9 203.1Q183.8 222.5 215.8 230.9Q234.2 235.7 251.3 236.6ZM339 108.5Q343.5 118.2 346.3 128.2Q353.1 153 348.6 175.7Q343.9 199.5 327.4 216.9Q326.4 217.9 325.4 219Q330.8 215.9 336.1 212.3Q361.6 194.9 382.1 167.2Q401.8 140.5 413.5 108.8Q424 80.3 426.2 52.7Q399.9 61.6 374.9 78.6Q355.3 92 339 108.5ZM221.5 108.5Q205.3 92 185.7 78.6Q160.6 61.6 134.3 52.7Q136.5 80.3 147 108.8Q158.7 140.5 178.5 167.2Q198.9 194.9 224.4 212.3Q229.7 215.9 235.1 219Q234.1 217.9 233.1 216.9Q216.6 199.5 211.9 175.7Q207.4 153 214.2 128.2Q217 118.2 221.5 108.5ZM311.2 245.5Q327.6 249.4 346.5 250.5Q381.2 252.5 420.1 244.8Q457.6 237.5 492.5 222.4Q522.8 209.3 546.1 192.6Q518.5 184.9 485.5 183Q468.9 182 452.2 182.6Q433.9 198.2 413.3 210.7Q380.3 230.8 347 239.6Q328.5 244.5 311.2 245.5ZM108.3 182.6Q91.7 182 75 183Q42.1 184.9 14.4 192.6Q37.8 209.3 68 222.4Q103 237.5 140.4 244.8Q179.3 252.5 214.1 250.5Q233 249.4 249.3 245.5Q232 244.5 213.5 239.6Q180.2 230.8 147.2 210.7Q126.6 198.2 108.3 182.6ZM295.6 228.8Q310.5 221.7 320.9 210.7Q335.6 195.2 339.8 174Q343.9 153.3 337.6 130.6Q331.7 109.3 317.6 89.9Q300 98.4 286.7 110.6Q304.1 129.1 310.7 151.1Q317.7 174.4 311.3 197.4Q306.7 213.9 295.6 228.8ZM280.3 104.3Q294.5 91.2 313.1 82.1Q310.6 72.1 307 62.2Q297 34.2 280.3 11.9Q263.6 34.2 253.5 62.2Q249.9 72.1 247.4 82.1Q266 91.2 280.3 104.3Z"/></svg>
-    <h1>TIKKAY<em>Seda</em></h1>
-    <p>Una experiencia para ver, tocar y escuchar. Tu cabello, en su mejor luz.</p>
+    <h1>TIKKAY<em>Beauty Studio · Ayacucho</em></h1>
+    <p>Cabello, maquillaje, uñas y pestañas. Una experiencia para ver, tocar y escuchar.</p>
     <div class="bs"><button class="btn" type="button" id="conSon">Entrar con sonido</button><button class="btn vid" type="button" id="sinSon">Entrar en silencio</button></div>
     <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Mejor con audífonos</small>
   </div>
 </div>
 <button class="son" type="button" id="son" aria-pressed="false" aria-label="Sonido"><span><i></i><i></i><i></i><i></i></span></button>
 <div class="cur" id="cur" aria-hidden="true"><b id="curT"></b></div>
-<div class="bandeja vacia" id="bandeja" role="region" aria-label="Tu ritual"><span class="bn" id="bN">0</span><span class="bt"><b>Tu ritual</b><span id="bT"></span></span><span class="bp" id="bP"></span><a class="btn" href="#reserva" id="bIr">Reservar cuando quieras</a></div>
+<div class="bandeja vacia" id="bandeja" role="region" aria-label="Tu cita"><span class="bn" id="bN">0</span><span class="bt"><b>Tu cita</b><span id="bT"></span></span><span class="bp" id="bP"></span><a class="btn" href="#reserva" id="bIr">Reservar mi cita</a><span class="bur" id="bur" role="status">Aquí se guarda tu cita. Sigue mirando y reserva cuando quieras.</span></div>
 <div class="hilo" aria-hidden="true"><i id="hilo"></i></div>
-<nav class="top"><div class="in"><a class="logo" href="#inicio">TIKKAY</a><div class="r"><a href="#ritual">Ritual</a><a href="#arpa">Arpa</a><a href="#resultados">Resultados</a><a href="#equipo">Equipo</a><a class="rv" href="#reserva">Reservar</a></div></div></nav>
+<nav class="top"><div class="in"><a class="logo" href="#inicio">TIKKAY</a><div class="r"><a href="#servicios">Servicios</a><a href="#resultados">Resultados</a><a href="#nosotras">Nosotras</a><a href="#visita">Ubicación</a><a class="rv" href="#reserva">Reservar</a></div></div></nav>
 
 <style>
 .hero{position:relative;z-index:2;min-height:100svh;display:grid;align-content:end;padding-bottom:clamp(30px,6vh,64px)}
 .hero h1{font-size:clamp(58px,11vw,190px);line-height:.92;max-width:10ch}
 .hero .bajo{display:grid;grid-template-columns:1fr auto;gap:26px 48px;align-items:end;margin-top:30px}
 .hero .bajo p{max-width:42ch;color:#d9d0c6}
-.tonos{display:grid;gap:10px;justify-items:start}
+.qe{display:grid;gap:14px;justify-items:start}.qe .est{font-size:14px;color:var(--per);padding:8px 16px;border-radius:99px;background:rgba(7,6,5,.5);border:1px solid var(--lin);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cta{display:grid;gap:14px;justify-items:end}.ya{font-size:14px;color:#cfc5bb;text-underline-offset:4px;min-height:44px;display:flex;align-items:center}.ya:hover{color:var(--cha)}
+@media(max-width:820px){.cta{justify-items:start}}
+.cap .tonos{margin-block:2px 4px}.tonos{display:grid;gap:10px;justify-items:start}
 .tonos>span{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--hum)}
 .tonos div{display:flex;gap:8px;flex-wrap:wrap}
 .ton{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 7px;border-radius:99px;border:1px solid var(--lin);background:rgba(7,6,5,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font-size:14px;transition:border-color .4s}
@@ -126,10 +133,10 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 </style>
 <header class="hero in" id="inicio">
   <span class="guia" id="guia"><i></i><span id="guiaT">Mueve el cursor: tú llevas la luz</span></span>
-  <h1 id="h1">Tu cabello, en su <em>mejor luz</em></h1>
+  <h1 id="h1">Tu belleza, en su <em>mejor luz</em></h1>
   <div class="bajo">
-    <p>TIKKAY es un atelier de cabello y maquillaje en Ayacucho. Cada hebra que ves responde a ti: péinala, ilumínala, escúchala.</p>
-    <div class="tonos"><span>Elige tu tono</span><div id="tonos" role="group" aria-label="Tono de referencia"></div></div>
+    <div class="qe"><span class="est" data-est>Horario</span><p>Salón de cabello, maquillaje, uñas y pestañas en Ayacucho. Las hebras que ves responden a ti: péinalas, ilumínalas, escúchalas.</p></div>
+    <div class="cta"><a class="btn" href="#servicios">Ver servicios y precios</a><a class="ya" href="#reserva">¿Ya sabes lo que quieres? Reserva directo</a></div>
   </div>
   <span class="baja">Desliza</span>
 </header>
@@ -146,30 +153,39 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 .cap h2{text-shadow:0 2px 40px rgba(7,6,5,.8)}
 .foto{border-radius:300px 300px 24px 24px;overflow:hidden;aspect-ratio:3/4;max-width:420px;justify-self:center;box-shadow:0 40px 120px rgba(0,0,0,.6)}
 .foto img{width:100%;height:100%;object-fit:cover}
-@media(max-width:820px){.cap .g{grid-template-columns:1fr}.cap.d .tx{grid-column:auto}.foto{max-width:300px;order:-1}}
-</style>
-<main id="ritual">
-  <section class="cap in" data-c="1"><div class="g"><div class="tx"><span class="num">I · Escuchar</span><h2>Primero, <em>tu cabello</em></h2><p class="ds">Antes de cualquier proceso, Cris evalúa si tu cabello resiste lo que quieres hacerte. Esa evaluación es gratis: súmala a tu ritual y, al reservar, nos envías una foto de tu cabello.</p><div class="pr">evaluación <b>gratis</b></div><button class="btn vid agr" type="button" data-s="eval">Añadir a mi ritual</button></div></div></section>
-  <section class="cap in d" data-c="2"><div class="g"><div class="tx"><span class="num">II · Alisar</span><h2>Del frizz <em>a la seda</em></h2><p class="ds">Mira cómo se ordenan las hebras. Si tu cabello está procesado o dañado, primero lo preparamos con un tratamiento reparador Kerasilk; al terminar, otro tratamiento lo deja en óptimo estado.</p><div class="pr">desde <b>S/ 150</b></div><button class="btn vid agr" type="button" data-s="alisado">Añadir a mi ritual</button></div></div></section>
-  <section class="cap in" data-c="3"><div class="g"><div class="tx"><span class="num">III · Iluminar</span><h2>La luz <em>se elige</em></h2><p class="ds">Elegimos la técnica según tu largo, tu volumen y tu tono, y terminamos con un tratamiento. Cambia el tono y mira aparecer las mechas.</p><div class="pr">mechas desde <b>S/ 150</b> balayage desde <b>S/ 250</b></div><button class="btn vid agr" type="button" data-s="mechas">Añadir a mi ritual</button></div></div></section>
-  <section class="cap in d" data-c="4"><div class="g"><figure class="foto" style="margin:0;grid-column:1;grid-row:1"><img src="img/maquillaje.webp" alt="" width="900" height="1200" loading="lazy"></figure><div class="tx"><span class="num">IV · Brillar</span><h2>El brillo <em>final</em></h2><p class="ds">Maquillaje social, de quinceañera, de novia o artístico. Cris se formó como maquilladora profesional en The Beauty School de Lima y se sigue actualizando.</p><div class="pr">desde <b>S/ 120</b></div><button class="btn vid agr" type="button" data-s="maqsoc">Añadir a mi ritual</button></div></div></section>
-</main>
+.idx{position:relative;z-index:2;padding-block:clamp(110px,14vw,190px) clamp(30px,5vw,60px);overflow-x:clip;overflow-y:visible}
+.idx .tx{display:grid;gap:22px;justify-items:start;position:relative;max-width:760px}.idx .tx::before{content:"";position:absolute;inset:-20% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(7,6,5,.8),rgba(7,6,5,.4) 65%,rgba(7,6,5,0));pointer-events:none}
+.idx p{color:#dcd3c9;max-width:52ch;font-size:clamp(16px,1.3vw,18px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chips a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 8px;border-radius:99px;border:1px solid var(--lin);background:rgba(7,6,5,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-size:15px;transition:border-color .4s,color .4s}
+.chips a i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:400 italic 17px/1 'Instrument Serif',serif;color:var(--cha);border:1px solid rgba(233,207,163,.4)}
+.chips a:hover{border-color:var(--cha);color:var(--cha)}
+.ev{font-size:14px;color:var(--cha);display:flex;gap:10px;align-items:center}
+.carta{list-style:none;margin:0;padding:0;width:min(100%,470px);display:grid}
+.carta li+li{border-top:1px solid var(--lin)}
+.agr{display:grid;grid-template-columns:1fr auto 36px;gap:14px;align-items:center;width:100%;min-height:60px;padding:8px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--per)}
+.agr .n{font-size:17px;line-height:1.3;transition:color .3s}
+.agr .n small{display:block;font-size:12.5px;color:var(--hum);letter-spacing:.02em}
+.agr .p{font:400 24px/1 Italiana,serif;color:var(--per);white-space:nowrap}.agr .p small{font:400 12px Geist,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--hum);margin-right:6px}
+.agr .p.c{font:400 13px Geist,sans-serif;color:var(--hum);letter-spacing:.04em}
+.agr i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(233,207,163,.55);display:grid;place-items:center;font-style:normal;color:var(--cha);transition:background .35s,color .35s,transform .5s var(--e)}
+.agr i::before{content:"+";font-size:20px;line-height:1}
+.agr:hover .n{color:var(--cha)}.agr:hover i{transform:rotate(90deg)}
+.agr[aria-pressed=true] i{background:var(--cha);color:#140f0c;transform:none}.agr[aria-pressed=true] i::before{content:"✓";font-size:15px}
+.agr[aria-pressed=true] .n{color:var(--cha)}
 
-<style>
-.arpa{position:relative;z-index:2;min-height:100svh;display:grid;align-content:center;overflow:hidden;touch-action:pan-y}
-.arpa .fondo{position:absolute;inset:0;opacity:.32}
-.arpa .fondo img{width:100%;height:100%;object-fit:cover}
-.arpa .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--noc),transparent 25%,transparent 75%,var(--noc))}
-.arpa svg{position:absolute;inset:0;width:100%;height:100%}
-.arpa svg path{fill:none;stroke:url(#oro);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(233,207,163,.55))}
-.arpa .tx{position:relative;text-align:center;pointer-events:none;display:grid;gap:18px;justify-items:center}
-.arpa .tx p{color:#d7cec5;max-width:34ch}
+.foto.der{margin:0;grid-column:2;grid-row:1}
+@media(max-width:820px){.cap .g{grid-template-columns:1fr}.cap.d .tx{grid-column:auto}.foto{max-width:300px;order:-1}.foto.der{grid-column:auto;grid-row:auto;max-width:240px}}
 </style>
-<section class="arpa" id="arpa">
-  <div class="fondo"><img src="img/hebras.webp" alt="" width="1600" height="900" loading="lazy"></div>
-  <svg id="cuerdas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9CFA3" stop-opacity="0"/><stop offset=".2" stop-color="#E9CFA3"/><stop offset=".8" stop-color="#C9A36B"/><stop offset="1" stop-color="#C9A36B" stop-opacity="0"/></linearGradient></defs></svg>
-  <div class="tx in"><span class="eti">Interludio</span><h2>Toca <em>las hebras</em></h2><p id="arpaT">Pasa el cursor por las hebras doradas. Cada una suena distinto, como cada cabello.</p></div>
-</section>
+
+<main id="servicios">
+  <section class="idx in" id="carta"><div class="tx"><span class="eti">Servicios y precios</span><h2>¿Qué te <em>hacemos hoy?</em></h2><p>Elige uno o varios con <b>+</b>. Se guardan en tu cita mientras recorres la página, y reservas al final, cuando quieras.</p>
+    <nav class="chips" aria-label="Ir a un servicio"><a href="#s-cabello"><i>I</i>Alisado y tratamientos</a><a href="#s-color"><i>II</i>Color y mechas</a><a href="#s-maquillaje"><i>III</i>Maquillaje y peinado</a><a href="#s-unas"><i>IV</i>Uñas y pestañas</a></nav></div></section>
+  <section class="cap in" id="s-cabello" data-c="1"><div class="g"><div class="tx"><span class="num">I · Cabello</span><h2>Del frizz <em>a la seda</em></h2><p class="ds">Mira cómo se ordenan las hebras. Si tu cabello está procesado o dañado, primero lo preparamos con un tratamiento reparador Kerasilk; al terminar, otro tratamiento lo deja en óptimo estado.</p><p class="ev">✦ Antes de cualquier proceso, Cris evalúa tu cabello sin costo.</p><ul class="carta" data-ids="alisado,botox,trat,corte"></ul></div></div></section>
+  <section class="cap in d" id="s-color" data-c="2"><div class="g"><div class="tx"><span class="num">II · Color</span><h2>La luz <em>se elige</em></h2><p class="ds">Elegimos la técnica según tu largo, tu volumen y tu tono, y terminamos con un tratamiento. Toca un tono y mira cómo cambian las hebras.</p><div class="tonos"><span>Tono de referencia</span><div id="tonos" role="group" aria-label="Tono de referencia"></div></div><ul class="carta" data-ids="mechas,balayage,tinte"></ul></div></div></section>
+  <section class="cap in" id="s-maquillaje" data-c="3"><div class="g"><figure class="foto der"><img src="img/maquillaje.webp" alt="" width="900" height="1200" loading="lazy"></figure><div class="tx"><span class="num">III · Maquillaje y peinado</span><h2>Para tu <em>gran día</em></h2><p class="ds">Social, de quinceañera, de novia o artístico. Cris se formó como maquilladora profesional en The Beauty School de Lima y se sigue actualizando.</p><ul class="carta" data-ids="maqsoc,maqqn,maqart,peisoc,peinov"></ul></div></div></section>
+  <section class="cap in d" id="s-unas" data-c="4"><div class="g"><div class="tx"><span class="num">IV · Uñas y pestañas</span><h2>Los detalles <em>que se notan</em></h2><p class="ds">Abi y Adri se encargan de tus uñas; Cris, de tus pestañas y cejas.</p><ul class="carta" data-ids="gel,acri,mani,lift,lam"></ul></div></div></section>
+</main>
 
 <style>
 .res{position:relative;z-index:2;padding-block:clamp(90px,11vw,160px)}
@@ -194,7 +210,7 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 </section>
 
 <style>
-.mani{position:relative;z-index:2;padding-block:clamp(100px,14vw,200px)}
+.mani{position:relative;z-index:2;padding-block:clamp(100px,14vw,200px) clamp(40px,6vw,80px)}
 .mani .g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px clamp(40px,7vw,110px);align-items:center}
 .mani .im{aspect-ratio:3/4;overflow:hidden;border-radius:24px;box-shadow:0 40px 140px rgba(0,0,0,.7)}
 .mani .im img{width:100%;height:115%;object-fit:cover}
@@ -203,13 +219,13 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 .mani .fir{margin-top:30px;color:var(--hum);font-size:14px;letter-spacing:.08em}
 @media(max-width:820px){.mani .g{grid-template-columns:1fr}}
 </style>
-<section class="mani in" id="filosofia"><div class="g">
+<section class="mani in" id="nosotras"><div class="g">
   <div class="im"><img src="img/loto.webp" alt="" width="900" height="1200" loading="lazy"></div>
-  <div><span class="eti">Filosofía</span><p class="big" id="manif" style="margin-top:24px">Tikkay significa florecer en quechua. No buscamos convertirte en otra persona: resaltamos lo que ya eres, con técnica, con calma y cuidando la salud de tu cabello.</p><p class="fir">Cristel Yepez · fundadora, estilista y maquilladora con 10 años de experiencia</p></div>
+  <div><span class="eti">Quiénes somos</span><p class="big" id="manif" style="margin-top:24px">Tikkay significa florecer en quechua. No buscamos convertirte en otra persona: resaltamos lo que ya eres, con técnica, con calma y cuidando la salud de tu cabello.</p><p class="fir">Cristel Yepez · fundadora, estilista y maquilladora con 10 años de experiencia</p></div>
 </div></section>
 
 <style>
-.eq{position:relative;z-index:2;padding-block:clamp(90px,11vw,160px)}
+.eq{position:relative;z-index:2;padding-block:clamp(40px,6vw,80px) clamp(90px,11vw,160px)}
 .eq .g{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:14px;margin-top:50px}
 .mi{padding:30px;display:grid;align-content:space-between;gap:34px;min-height:320px}
 .mi .mo{width:66px;height:66px;border-radius:50%;border:1px solid var(--cha);color:var(--cha);display:grid;place-items:center;font:400 italic 34px/1 'Instrument Serif',serif}
@@ -221,7 +237,7 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 @media(max-width:520px){.eq .g{grid-template-columns:1fr}}
 </style>
 <section class="eq in" id="equipo">
-  <span class="eti">Equipo</span><h2 style="margin-top:18px">Las manos <em>detrás</em></h2>
+  <span class="eti">El equipo</span><h2 style="margin-top:18px">Las manos <em>detrás</em></h2>
   <div class="g">
     <article class="mi pr cristal"><span class="mo">C</span><div><h3>Cristel Yepez</h3><p>Fundadora · estilista y maquilladora, 10 años de experiencia</p><ul><li>Alisado orgánico Kerasilk (2019)</li><li>Colorimetría aplicada al cabello (2019)</li><li>Maquillaje profesional, The Beauty School, Lima (2021)</li><li>Actualización en maquillaje (2023)</li></ul></div></article>
     <article class="mi cristal"><span class="mo">A</span><div><h3>Abi</h3><p>Uñas</p></div></article>
@@ -292,7 +308,7 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 @media(max-width:520px){.svs{grid-template-columns:1fr}}
 </style>
 <section class="book in" id="reserva">
-  <div class="ent"><div><span class="eti">Reserva</span><h2 style="margin-top:18px">Tu ritual <em>en cuatro pasos</em></h2></div><p>Sin cuentas ni contraseñas. Eliges, ves el precio al instante y envías la solicitud por WhatsApp; Cris te confirma el horario. ¿Prefieres hablar? Escríbenos al 934 027 591.</p></div>
+  <div class="ent"><div><span class="eti">Reserva</span><h2 style="margin-top:18px">Reserva <em>tu cita</em></h2></div><p>Sin cuentas ni contraseñas. Lo que elegiste arriba ya está aquí: escoge el día y la hora y envía la solicitud por WhatsApp. Cris te confirma el horario. ¿Prefieres hablar? Escríbenos al 934 027 591.</p></div>
   <div class="app">
     <div class="panel cristal">
       <div class="pasos" id="pasos"></div>
@@ -302,7 +318,7 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
       <div class="paso" data-p="3" hidden><h3>Tus datos</h3>
         <label class="campo">Tu nombre<input id="nom" autocomplete="given-name" placeholder="Ejemplo: Lucía" maxlength="40"></label>
         <label class="campo">¿Algo que debamos saber? (opcional)<textarea id="nota" maxlength="300" placeholder="Ejemplo: me hice tinte hace dos meses"></textarea></label>
-        <label class="chk"><input type="checkbox" id="foto" checked> Enviaré una foto de mi cabello para que Cris lo evalúe antes</label></div>
+        <label class="chk" id="fotoL"><input type="checkbox" id="foto" checked> Enviaré una foto de mi cabello para la evaluación gratis</label></div>
       <div class="nav2"><button class="btn vid" type="button" id="atras">Atrás</button><button class="btn" type="button" id="sig">Continuar</button></div>
     </div>
     <aside class="resu cristal" aria-live="polite"><h3>Tu solicitud</h3><dl id="resum"></dl><div class="tot"><span id="totL">Total estimado</span><b id="tot">S/ 0</b></div>
@@ -313,12 +329,13 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 </section>
 
 <style>
-.vis{position:relative;z-index:2;padding-block:clamp(90px,11vw,160px) 30px}
+.vis{position:relative;z-index:2;padding-block:clamp(90px,11vw,160px)}
 .vis .g{display:grid;grid-template-columns:1.4fr 1fr;gap:40px 80px;align-items:end}
 .vis .dir{font:400 clamp(52px,8vw,132px)/.92 Italiana,serif}
 .vis dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 24px}
 .vis dt{color:var(--hum)}.vis dd{margin:0}
 .vis .ac{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.fin{position:relative;z-index:2;padding-bottom:30px}
 .pie{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(70px,10vw,130px);padding-top:24px;border-top:1px solid var(--lin);font-size:13px;color:var(--hum)}
 .pie div{display:flex;gap:22px;flex-wrap:wrap}.pie a{min-height:44px;display:flex;align-items:center}
 .gig{font:400 clamp(80px,23vw,380px)/.8 Italiana,serif;letter-spacing:.06em;text-align:center;margin-top:36px;background:linear-gradient(180deg,rgba(233,207,163,.55),rgba(233,207,163,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
@@ -328,9 +345,28 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
   <div class="g"><div><span class="eti">Visítanos</span><p class="dir" style="margin-top:20px">Av. Los Ángeles 308, <em>Ayacucho</em></p></div>
   <div><dl><dt>Ahora</dt><dd><span class="est" data-est>Horario</span></dd><dt>Referencia</dt><dd>A dos cuadras del parque cementerio</dd><dt>Horario</dt><dd>Lunes a sábado, 9 a. m. a 7 p. m. Domingo cerrado</dd><dt>WhatsApp</dt><dd>934 027 591</dd></dl>
   <div class="ac"><a class="btn" href="#reserva">Reservar mi cita</a><a class="btn vid" href="https://maps.app.goo.gl/MqgGakrNcZexmPh86" target="_blank" rel="noopener">Cómo llegar</a></div></div></div>
-  <div class="pie"><span>TIKKAY significa "florecer" en quechua</span><div><a href="https://www.instagram.com/tikkay_beautystudio" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tikkay_beautystudio" target="_blank" rel="noopener">TikTok</a><a href="../tikkay/">Edición loto</a><a href="../tikkay-revista/">Edición revista</a><a href="../tikkay-atelier/">Edición atelier</a></div></div>
-  <p class="gig" aria-hidden="true">TIKKAY</p>
 </section>
+
+<style>
+.arpa{position:relative;z-index:2;min-height:86svh;display:grid;align-content:center;overflow:hidden;touch-action:pan-y}
+.arpa .fondo{position:absolute;inset:0;opacity:.32}
+.arpa .fondo img{width:100%;height:100%;object-fit:cover}
+.arpa .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--noc),transparent 25%,transparent 75%,var(--noc))}
+.arpa svg{position:absolute;inset:0;width:100%;height:100%}
+.arpa svg path{fill:none;stroke:url(#oro);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(233,207,163,.55))}
+.arpa .tx{position:relative;text-align:center;pointer-events:none;display:grid;gap:18px;justify-items:center}
+.arpa .tx p{color:#d7cec5;max-width:34ch}
+</style>
+<section class="arpa" id="arpa">
+  <div class="fondo"><img src="img/hebras.webp" alt="" width="1600" height="900" loading="lazy"></div>
+  <svg id="cuerdas" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9CFA3" stop-opacity="0"/><stop offset=".2" stop-color="#E9CFA3"/><stop offset=".8" stop-color="#C9A36B"/><stop offset="1" stop-color="#C9A36B" stop-opacity="0"/></linearGradient></defs></svg>
+  <div class="tx in"><span class="eti">Antes de irte</span><h2>Toca <em>las hebras</em></h2><p id="arpaT">Pasa el cursor por las hebras doradas. Cada una suena distinto, como cada cabello.</p></div>
+</section>
+
+<footer class="fin in">
+  <div class="pie"><span>TIKKAY significa "florecer" en quechua</span><div><a href="https://www.instagram.com/tikkay_beautystudio" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tikkay_beautystudio" target="_blank" rel="noopener">TikTok</a></div></div>
+  <p class="gig" aria-hidden="true">TIKKAY</p>
+</footer>
 
 <script>
 /* ================= SONIDO (Web Audio, sin archivos) ================= */
@@ -374,7 +410,7 @@ const HORARIO={dias:[1,2,3,4,5,6],abre:9,cierra:19};
 const CERRADO=['2026-12-25','2027-01-01'];
 const EQUIPO={cris:'Cris',abi:'Abi',adri:'Adri',rebeca:'Rebeca'};
 const SERV=[
- ['eval','Cabello','Evaluación de tu cabello',0,0,['cris']],['alisado','Cabello','Alisado',150,1,['cris']],['mechas','Cabello','Mechas',150,1,['cris']],['balayage','Cabello','Balayage',250,1,['cris']],['botox','Cabello','Botox capilar',120,1,['cris']],['tinte','Cabello','Tinte',null,0,['cris']],['trat','Cabello','Tratamiento capilar',null,0,['cris']],['corte','Cabello','Corte',null,0,['rebeca']],
+ ['alisado','Cabello','Alisado',150,1,['cris']],['mechas','Cabello','Mechas',150,1,['cris']],['balayage','Cabello','Balayage',250,1,['cris']],['botox','Cabello','Botox capilar',120,1,['cris']],['tinte','Cabello','Tinte',null,0,['cris']],['trat','Cabello','Tratamiento capilar',null,0,['cris']],['corte','Cabello','Corte',null,0,['rebeca']],
  ['maqsoc','Maquillaje','Maquillaje social',120,1,['cris']],['maqqn','Maquillaje','Quinceañera o novia',200,0,['cris']],['maqart','Maquillaje','Maquillaje artístico',150,0,['cris']],['peisoc','Maquillaje','Peinado social',120,1,['cris']],['peinov','Maquillaje','Peinado de novia',null,0,['cris']],
  ['gel','Uñas','Uñas en gel',30,1,['abi','adri']],['acri','Uñas','Uñas acrílicas',50,1,['abi','adri']],['mani','Uñas','Manicure y pedicure',null,0,['abi','adri']],
  ['lift','Pestañas y cejas','Lifting coreano de pestañas',80,1,['cris']],['lam','Pestañas y cejas','Laminado de cejas',null,0,['cris']]];
@@ -404,6 +440,11 @@ const quien=()=>grupos().map(g=>{const k=g.w.join('|');return g.w.length>1?(R.pr
 const valido=p=>p===0?R.s.length>0:p===1?grupos().every(g=>g.w.length===1||R.pro[g.w.join('|')]):p===2?!!(R.dia&&R.hora):!!$('#nom').value.trim();
 const fechaTxt=()=>{if(!R.dia)return'';const d=new Date(R.dia+'T12:00:00');return`${DS[d.getDay()]} ${d.getDate()} de ${MS[d.getMonth()]}`};
 const total=()=>R.s.reduce((a,id)=>a+(S[id].p||0),0);
+const QUIM=['alisado','botox','mechas','balayage','tinte','trat'],quim=()=>R.s.some(id=>QUIM.includes(id));
+const pendiente=()=>{for(let j=0;j<3;j++)if(!valido(j))return j;return 3};
+const precio=s=>s.p==null?'<span class="p c">a consultar</span>':`<span class="p">${s.d?'<small>desde</small>':''}S/ ${s.p}</span>`;
+const NOTA={corte:'con Rebeca',gel:'con Abi o Adri',acri:'con Abi o Adri',mani:'con Abi o Adri',maqqn:'maquillaje + peinado'};
+$$('.carta').forEach(u=>u.innerHTML=u.dataset.ids.split(',').map(id=>{const s=S[id];return`<li><button type="button" class="agr" data-s="${id}" aria-pressed="false"><span class="n">${s.n}${NOTA[id]?`<small>${NOTA[id]}</small>`:''}</span>${precio(s)}<i aria-hidden="true"></i></button></li>`}).join(''));
 function render(){
  $('#pasos').innerHTML=PASOS.map((n,i)=>`<button type="button" class="${i===R.paso?'on':''} ${i<R.paso?'ok':''}" ${i>R.paso&&!PASOS.slice(0,i).every((_,j)=>valido(j))?'disabled':''} data-ir="${i}"><i></i>Paso ${i+1} de 4<br>${n}</button>`).join('');
  $$('.paso').forEach(p=>p.hidden=+p.dataset.p!==R.paso);
@@ -419,22 +460,23 @@ function render(){
  resumen();bandeja();guarda();
 }
 function bandeja(){
- $$('.agr').forEach(b=>{const on=R.s.includes(b.dataset.s);b.classList.toggle('en',on);b.textContent=on?'En tu ritual ✓':'Añadir a mi ritual'});
+ $$('.agr').forEach(b=>{const on=R.s.includes(b.dataset.s);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`${S[b.dataset.s].n}: ${on?'en tu cita, toca para quitar':'agregar a tu cita'}`)});
  const g=$('#bandeja'),n=R.s.length;g.classList.toggle('vacia',!n);$('#bN').textContent=n;
- $('#bT').textContent=n?R.s.map(id=>S[id].n).join(' · '):'';const t=total();$('#bP').textContent=n?(t?`desde S/ ${t}`:'gratis'):'';
+ $('#bT').textContent=n?R.s.map(id=>S[id].n).join(' · '):'';const t=total();$('#bP').textContent=n?(t?`desde S/ ${t}`:'a consultar'):'';$('#fotoL').hidden=!quim();
 }
 function resumen(){
  const tono=TONOS.find(t=>t[0]===R.tono),color=R.s.some(id=>['mechas','balayage','tinte'].includes(id));
  const filas=[['Servicios',R.s.length?R.s.map(id=>S[id].n).join(', '):'—'],['Con',R.s.length?quien().join(' · '):'—'],['Cuándo',R.dia&&R.hora?`${fechaTxt()}, ${R.hora}`:'—']];
  if(color)filas.push(['Tono',`${tono[1]} (referencia)`]);
+ if(quim())filas.push(['Incluye','Evaluación gratis de tu cabello']);
  $('#resum').innerHTML=filas.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('');
  const t=total(),cons=R.s.some(id=>S[id].p==null),des=R.s.some(id=>S[id].d);
- $('#tot').textContent=R.s.length?(t?`S/ ${t}`:cons?'A consultar':'Gratis'):'S/ 0';
+ $('#tot').textContent=R.s.length?(t?`S/ ${t}`:'A consultar'):'S/ 0';
  $('#totL').textContent=t&&(des||cons)?`Total estimado, desde${cons?' + a consultar':''}`:'Total estimado';
  const listo=[0,1,2,3].every(valido),a=$('#enviar');a.setAttribute('aria-disabled',!listo);
  $('#aviso').textContent=listo?'Es una solicitud: Cris te confirma el horario por WhatsApp.':'Completa los cuatro pasos para enviar.';
  if(listo){const nom=$('#nom').value.trim(),nota=$('#nota').value.trim();
-  a.href=wa(`Hola, TIKKAY 🌸 Soy ${nom}. Quiero solicitar una cita:\n• Servicios: ${R.s.map(id=>S[id].n).join(', ')}\n• Con: ${quien().join(' · ')}\n• Día: ${fechaTxt()}, ${R.hora}`+(color?`\n• Tono de referencia: ${tono[1]}`:'')+(nota?`\n• Nota: ${nota}`:'')+($('#foto').checked?'\nLes envío una foto de mi cabello.':'')+'\n¿Me confirman, por favor?')}else a.href='#reserva';
+  a.href=wa(`Hola, TIKKAY 🌸 Soy ${nom}. Quiero solicitar una cita:\n• Servicios: ${R.s.map(id=>S[id].n).join(', ')}\n• Con: ${quien().join(' · ')}\n• Día: ${fechaTxt()}, ${R.hora}`+(color?`\n• Tono de referencia: ${tono[1]}`:'')+(nota?`\n• Nota: ${nota}`:'')+(quim()&&$('#foto').checked?'\nLes envío una foto de mi cabello para la evaluación.':'')+'\n¿Me confirman, por favor?')}else a.href='#reserva';
 }
 const ics=()=>{const[h]=R.hora.split(':'),d=R.dia.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TIKKAY//Seda//ES','BEGIN:VEVENT',`UID:${Date.now()}@tikkay`,`DTSTAMP:${now}`,`DTSTART;TZID=America/Lima:${d}T${h}0000`,`DTEND;TZID=America/Lima:${d}T${String(+h+1).padStart(2,'0')}0000`,`SUMMARY:TIKKAY · ${R.s.map(id=>S[id].n).join(', ')} (por confirmar)`,'LOCATION:Av. Los Ángeles 308\\, Ayacucho','DESCRIPTION:Solicitud enviada por WhatsApp al 934 027 591. Espera la confirmación de Cris.','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -452,7 +494,8 @@ $('.app').addEventListener('click',e=>{
  else if(t.id==='enviar'){if(t.getAttribute('aria-disabled')==='true'){e.preventDefault();R.paso<3?0:$('#nom').focus()}else{A.arpegio(0);vib([10,40,10]);ics()}}
 });
 ['input','change'].forEach(ev=>$('.app').addEventListener(ev,e=>{if(e.target.closest('.paso[data-p="3"]'))resumen()}));
-$$('.agr').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.s,on=!R.s.includes(id);R.s=on?[...R.s,id]:R.s.filter(x=>x!==id);R.cat=S[id].cat;render();if(on){A.arpegio(1);vib(12);vuela(b)}else{A.tic();vib(8)}}));
+$$('.agr').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.s,on=!R.s.includes(id);R.s=on?[...R.s,id]:R.s.filter(x=>x!==id);R.cat=S[id].cat;render();if(on){A.arpegio(1);vib(12);vuela(b.querySelector('i'));if(!window.__bur){window.__bur=1;setTimeout(()=>{$('#bur').classList.add('ver');setTimeout(()=>$('#bur').classList.remove('ver'),4200)},900)}}else{A.tic();vib(8)}}));
+$$('a[href="#reserva"]').forEach(a=>a.addEventListener('click',()=>{if(R.s.length){R.paso=pendiente();render()}}));
 const vuela=b=>{const a=b.getBoundingClientRect(),z=$('#bandeja').getBoundingClientRect(),p=document.createElement('i');p.className='chispa';p.style.left=a.left+a.width/2+'px';p.style.top=a.top+a.height/2+'px';document.body.appendChild(p);
  const dx=z.left+28-(a.left+a.width/2),dy=z.top+z.height/2-(a.top+a.height/2);p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(1.6)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.4)`,opacity:.2}],{duration:900,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{p.remove();const g=$('#bandeja');g.animate([{scale:'1'},{scale:'1.07'},{scale:'1'}],{duration:450})}};
 // tonos
@@ -573,25 +616,26 @@ if(!window.gsap){U.grow=1;U.dim=1}else{
      .to(['nav.top','.son','.guia','.hero .bajo','.baja'],{opacity:1,duration:1.2,stagger:.1},1.8)};
   // ritual: escuchar (frizz), alisar, iluminar, brillar
   const caps=gsap.utils.toArray('.cap');
-  gsap.fromTo(U,{frizz:0},{frizz:1,ease:'none',scrollTrigger:{trigger:caps[0],start:'top 90%',end:'center 50%',scrub:.8}});
-  gsap.to(U,{frizz:0,straight:1,ease:'none',scrollTrigger:{trigger:caps[1],start:'top 85%',end:'center 50%',scrub:.8}});
-  gsap.to(U,{high:1,ease:'none',scrollTrigger:{trigger:caps[2],start:'top 85%',end:'center 50%',scrub:.8}});
-  gsap.to(U,{glow:1,ease:'none',scrollTrigger:{trigger:caps[3],start:'top 85%',end:'center 50%',scrub:.8}});
-  gsap.to(U,{dim:.38,ease:'none',scrollTrigger:{trigger:'#arpa',start:'top 80%',end:'top 20%',scrub:true}});
+  gsap.timeline({scrollTrigger:{trigger:caps[0],start:'top 95%',end:'bottom 55%',scrub:.8}}).fromTo(U,{frizz:0,straight:0},{frizz:1,duration:1,ease:'none'}).to(U,{frizz:0,straight:1,duration:1.3,ease:'none'});
+  gsap.fromTo(U,{high:0},{high:1,ease:'none',scrollTrigger:{trigger:caps[1],start:'top 85%',end:'center 50%',scrub:.8}});
+  gsap.fromTo(U,{glow:0},{glow:1,ease:'none',scrollTrigger:{trigger:caps[2],start:'top 85%',end:'center 50%',scrub:.8}});
+  gsap.fromTo(U,{dim:1},{dim:.38,ease:'none',scrollTrigger:{trigger:'#resultados',start:'top 85%',end:'top 25%',scrub:true}});
+  gsap.fromTo(U,{dim:.38},{dim:1,ease:'none',immediateRender:false,scrollTrigger:{trigger:'#arpa',start:'top 95%',end:'top 35%',scrub:true}});
   caps.forEach((c,i)=>{
    ScrollTrigger.create({trigger:c,start:'top 55%',end:'bottom 45%',onEnter:()=>{A.acorde(i+1);A.arpegio(i+1)},onEnterBack:()=>{A.acorde(i+1)},onLeaveBack:()=>{if(i===0)A.acorde(0)}});
    const s=SplitText.create(c.querySelector('h2'),{type:'lines',mask:'lines'});
    gsap.from(s.lines,{yPercent:105,duration:1.4,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 62%',toggleActions:'play none none reverse'}});
-   gsap.from(c.querySelectorAll('.num,.ds,.pr,.btn'),{opacity:0,y:26,duration:1.2,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 58%',toggleActions:'play none none reverse'}});
+   gsap.from(c.querySelectorAll('.num,.ds,.ev,.tonos,.carta li'),{opacity:0,y:26,duration:1.2,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 58%',toggleActions:'play none none reverse'}});
   });
   gsap.from('.cap .foto',{clipPath:'inset(100% 0 0 0 round 300px 300px 24px 24px)',duration:1.8,ease:'expo.inOut',scrollTrigger:{trigger:'.cap .foto',start:'top 80%'}});
   ScrollTrigger.create({trigger:'#reserva',start:'top 60%',onEnter:()=>A.acorde(0),onEnterBack:()=>A.acorde(0)});
   ScrollTrigger.create({trigger:'#arpa',start:'top 60%',onEnter:()=>A.acorde(2),onEnterBack:()=>A.acorde(2)});
+  gsap.from('.idx .eti,.idx p,.chips a',{opacity:0,y:24,duration:1.2,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:'.idx',start:'top 75%'}});
   // filosofía: palabras que se encienden
   const m=SplitText.create('#manif',{type:'words',wordsClass:'w'});gsap.to(m.words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#manif',start:'top 75%',end:'bottom 45%',scrub:true}});
   gsap.fromTo('.mani .im img',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.mani .im',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.mani .im',{clipPath:'inset(0 0 100% 0 round 24px)',duration:1.8,ease:'expo.inOut',scrollTrigger:{trigger:'.mani .im',start:'top 80%'}});
-  gsap.utils.toArray('.res h2,.book h2,.eq h2,.arpa h2').forEach(t=>{const s=SplitText.create(t,{type:'lines',mask:'lines'});gsap.from(s.lines,{yPercent:105,duration:1.3,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 85%'}})});
+  gsap.utils.toArray('.idx h2,.res h2,.book h2,.eq h2,.arpa h2').forEach(t=>{const s=SplitText.create(t,{type:'lines',mask:'lines'});gsap.from(s.lines,{yPercent:105,duration:1.3,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:t,start:'top 85%'}})});
   gsap.from('#cuerdas path',{drawSVG:'50% 50%',duration:1.6,stagger:.06,ease:'expo.inOut',scrollTrigger:{trigger:'#arpa',start:'top 70%'}});
   gsap.from('.riel figure',{x:140,opacity:0,duration:1.5,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:'#riel',start:'top 85%'}});
   gsap.from('.panel,.resu',{y:70,opacity:0,duration:1.4,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.app',start:'top 85%'}});
