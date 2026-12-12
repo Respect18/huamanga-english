@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es-PE">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tikkay Beauty Studio · Salón de belleza en Ayacucho</title>
@@ -447,7 +448,7 @@ nav.top .r .rv{padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba
 </footer>
 
 <script>window.TIKKAY_SONIDO='jazz' /* opciones: jazz, noche, bossa, lounge, spa, arpa */</script>
-<script src="js/sonido.js"></script>
+<script src="js/sonido.js?v=flor2"></script>
 
 <script>
 /* ================= RESERVA, TONOS, GALERÍA, ARPA ================= */
@@ -661,8 +662,8 @@ requestAnimationFrame(loop);
 }
 }
 </script>
-<script src="js/gsap.js"></script>
-<script src="js/lenis.js"></script>
+<script src="js/gsap.js?v=flor2"></script>
+<script src="js/lenis.js?v=flor2"></script>
 <script>
 /* ================= COREOGRAFÍA ================= */
 {
@@ -783,7 +784,7 @@ if(!window.gsap){U.dim=1;sinPortal()}else{
 .cap.d .foto{grid-column:1;grid-row:1}
 </style>
 <script>(function(){var q=new URLSearchParams(location.search).get('paleta');if(!q)return;var n=document.createElement('nav');n.className='selpal';n.setAttribute('aria-label','Paleta de colores');
-n.innerHTML='Paleta'+[['1','Champaña','#85643A'],['2','Rosa','#94545D'],['3','Salvia','#55705C']].map(function(p){return '<a href="?paleta='+p[0]+'" style="--c:'+p[2]+'" aria-current="'+(q===p[0])+'"><i></i>'+p[1]+'</a>'}).join('');document.body.appendChild(n)})()</script>
+n.innerHTML='Paleta'+[['1','Champaña','#85643A'],['2','Rosa','#94545D'],['3','Salvia','#55705C']].map(function(p){return '<a href="?paleta='+p[0]+'&v=flor2" style="--c:'+p[2]+'" aria-current="'+(q===p[0])+'"><i></i>'+p[1]+'</a>'}).join('');document.body.appendChild(n)})()</script>
 <style id="pronto">
 .pronto{display:grid;place-items:center;background:linear-gradient(180deg,var(--p3b),var(--papel));border:1px dashed rgba(var(--cha-rgb),.6);box-shadow:none;color:var(--cha)}
 .pr2{display:grid;justify-items:center;gap:12px;text-align:center;padding:34px 28px;max-width:280px}
