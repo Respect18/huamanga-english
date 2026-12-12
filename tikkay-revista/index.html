@@ -264,7 +264,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .contra .dir{font:400 clamp(48px,7vw,104px)/.95 'Bodoni Moda',serif;letter-spacing:-.03em}
 .contra .dir em{color:#e49aae}
 .contra dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 24px}
-.contra dt{color:#e49aae}.contra dd{margin:0}.contra .est{white-space:normal}
+.contra dt{color:#e49aae}.contra dd{margin:0}.contra .est{display:inline;white-space:normal}.contra .est::before{display:inline-block;margin-right:8px}
 .contra .ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn.o{background:none;box-shadow:inset 0 0 0 1px var(--pap)}.btn.o:hover{background:#2e2321}
 .cod{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(56px,8vw,100px);padding-top:26px;border-top:1px solid #4a3f3c;font-size:14px;color:#a69a96}
@@ -364,11 +364,11 @@ if(window.gsap){
   gsap.utils.toArray('.folio').forEach(f=>gsap.from(f,{scaleX:0,transformOrigin:'0 50%',duration:1.2,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 85%'}}));
   gsap.utils.toArray('section h2').forEach(h=>{const s=SplitText.create(h,{type:'lines',mask:'lines'});gsap.from(s.lines,{yPercent:105,duration:1.1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 82%'}})});
   gsap.utils.toArray('.paso .im img,.mom .ph img').forEach(i=>{gsap.from(i,{clipPath:'inset(0 0 100% 0)',duration:1.4,ease:'expo.inOut',scrollTrigger:{trigger:i,start:'top 80%'}});gsap.fromTo(i,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:i,start:'top bottom',end:'bottom top',scrub:true}})});
-  gsap.from('.ind li',{x:-30,opacity:0,stagger:.08,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.ind ol',start:'top 80%'}});
+  gsap.from('.ind li',{y:20,opacity:0,stagger:.08,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.ind ol',start:'top 80%'}});
   gsap.from('.carta .f',{opacity:0,y:14,stagger:.03,duration:.6,scrollTrigger:{trigger:'#cols',start:'top 80%'}});
   gsap.from('.cu',{opacity:0,y:30,stagger:.05,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'#hoja',start:'top 80%'}});
   gsap.fromTo('.cu svg path',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.9,stagger:.25,ease:'power2.inOut',scrollTrigger:{trigger:'#hoja',start:'top 55%'}});
-  gsap.from('.mom li',{opacity:0,x:24,stagger:.1,duration:.8,scrollTrigger:{trigger:'.mom ul',start:'top 80%'}});
+  gsap.from('.mom li',{opacity:0,y:18,stagger:.1,duration:.8,scrollTrigger:{trigger:'.mom ul',start:'top 80%'}});
   addEventListener('load',()=>ScrollTrigger.refresh());
  };
  (document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]):Promise.resolve()).then(go);
